@@ -10,7 +10,10 @@ def main():
 
     pygame.init()
 
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    master_game_clock = pygame.time.Clock()
+
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT-1))
+    dt = 0
 
     while(True):
         log_state()
@@ -19,6 +22,8 @@ def main():
                 return
         screen.fill("black")
         pygame.display.flip()
+        dt = master_game_clock.tick(60) / 1000
+        #print(f"Delta time: {dt}")
 
 if __name__ == "__main__":
     main()
